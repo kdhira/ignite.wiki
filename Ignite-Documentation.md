@@ -39,7 +39,7 @@ source <path_to_ignite>/autocomplete_ignite
 ```
 ### Attention: _ZSH_ users
 
-The autocompete script uses the bash `complete` command, to get it working with zsh, you'll need to add
+The autocomplete script uses the bash `complete` command, to get it working with zsh, you'll need to add
 ```
 autoload bashcompinit
 bashcompinit
@@ -54,8 +54,8 @@ ignite <script_name> <command> [command-arguments..]
 ```
 | Argument | Description |
 | ---: | :--- |
-| `<script_name>` | The name of the Ignite script, where the file `ignite_<script_name>` exists and is either:<ol><li>in the current working directory;</li><li>in a directory seen by `$IGNITE_PATH`;</li><li>in the same directory as the Ignite Installation; or</li><li>in a directory seen by `$PATH`</li></ol>_Note: This is also the order in which Ignite looks for a scipt._ |
-|`<command>` | The command you wish to run, which is specified by `op_<command>` function definition by either: <ol><li>Your script explicity; or</li><li>Though a module your script imports.</li></ol> |
+| `<script_name>` | The name of the Ignite script, where the file `ignite_<script_name>` exists and is either:<ol><li>in the current working directory;</li><li>in a directory seen by `$IGNITE_PATH`;</li><li>in the same directory as the Ignite Installation; or</li><li>in a directory seen by `$PATH`</li></ol>_Note: This is also the order in which Ignite will look for a script._ |
+|`<command>` | The command you wish to run, which is specified by `op_<command>` function definition by either: <ol><li>Your script explicitly; or</li><li>Though a module your script imports.</li></ol> |
 | `[command-arguments...]` | Arguments for the `<command>` you are executing. May be required, or may be optional depending on the script and command |
 
 
@@ -65,12 +65,12 @@ ignite <script_name> <command> [command-arguments..]
 | Name | Description |
 | ---: | :--- |
 | [`arguments`](Module-Documentation#arguments) | Command argument handler |
-| [`colors`](Module-Documentation#colors) | Pre-defined variables for teminal colors |
+| [`colors`](Module-Documentation#colors) | Pre-defined variables for terminal colors |
 | [`commands`](Module-Documentation#commands) | Resolves the available commands for a script |
 | [`deployable`](Module-Documentation#deployable) | A deployable preset configuration for [`reactor`](Module-Documentation#reactor) |
 | [`import`](Module-Documentation#import) | Module and script importer, used to load all other modules and script resolution |
 | [`print`](Module-Documentation#print) | Terminal logging functionality |
-| [`provision`](Module-Documentation#provision) | Helpful commands with templating and deployment files _(legacy, not tested)_ |
+| [`provision`](Module-Documentation#provision) | Helpful commands with templates and deployment files _(legacy, not tested)_ |
 | [`puppet_module`](Modules-puppet_module) | Puppet module builder integration |
 | [`reactor`](Module-Documentation#reactor) | Dependency and pipeline management in deployment processes |
 | [`ssh`](Module-Documentation#ssh) | SSH remote commands |
