@@ -28,8 +28,8 @@ _Note: This custom directory has to be in your `$PATH`_
 
 | Variable | Description |
 | ---: | :--- |
-| IGNITE_INSTALLATION | The directory to the Ignite installation. This shouldn't need to be set, but if you are receiving warnings about incorrect configuration, try manually setting this. |
-| IGNITE_PATH | Directories to use for script lookup. Entries should be colon (`:`) separated, like the syntax for `$PATH`. Without this defined, Ignite will only search the current working directory and the installation folder. |
+| `IGNITE_INSTALLATION` | The directory to the Ignite installation. This shouldn't need to be set, but if you are receiving warnings about incorrect configuration, try manually setting this. |
+| `IGNITE_PATH` | Directories to use for script lookup. Entries should be colon (`:`) separated, like the syntax for `$PATH`. Without this defined, Ignite will only search the current working directory and the installation folder. |
 
 ## Autocomplete
 
