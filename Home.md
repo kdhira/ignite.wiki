@@ -5,7 +5,6 @@
 - [Module Documentation](#module-documentation)
 - [Contributing to Ignite](#contributing-to-ignite)
 
-<a name="setup-guide"></a>
 # Setup Guide
 
 ## Install Ignite
@@ -45,7 +44,7 @@ autoload bashcompinit
 bashcompinit
 ```
 before the sourcing `autocomplete_ignite`.
-<a name="using-the-framework"></a>
+
 # Using the Framework
 
 The basic syntax of an Ignite script execution is as follows:
@@ -59,24 +58,10 @@ ignite <script_name> <command> [command-arguments..]
 | `[command-arguments...]` | Arguments for the `<command>` you are executing. May be required, or may be optional depending on the script and command |
 
 
-<a name="module-documentation"></a>
 # Module Documentation
 
-| Name | Description |
-| ---: | :--- |
-| [`arguments`](Module-Documentation#arguments) | Command argument handler |
-| [`colors`](Module-Documentation#colors) | Pre-defined variables for terminal colors |
-| [`commands`](Module-Documentation#commands) | Resolves the available commands for a script |
-| [`deployable`](Module-Documentation#deployable) | A deployable preset configuration for [`reactor`](Module-Documentation#reactor) |
-| [`import`](Module-Documentation#import) | Module and script importer, used to load all other modules and script resolution |
-| [`print`](Module-Documentation#print) | Terminal logging functionality |
-| [`provision`](Module-Documentation#provision) | Helpful commands with templates and deployment files _(legacy, not tested)_ |
-| [`puppet_module`](Modules-puppet_module) | Puppet module builder integration |
-| [`reactor`](Module-Documentation#reactor) | Dependency and pipeline management in deployment processes |
-| [`ssh`](Module-Documentation#ssh) | SSH remote commands |
-| [`sudo`](Module-Documentation#sudo) | sudo related actions/tests |
+Module Documentation can be found in the [Modules](Modules) page.
 
-<a name="contributing-to-ignite"></a>
 # Contributing to Ignite
 
 Currently contributions are _closed_ to a set list of developers, with the intention of making a public contribution strategy in the future.
