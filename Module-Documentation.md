@@ -14,15 +14,28 @@
 <a name="arguments"></a>
 # arguments
 
+| Property | Value |
+| ---: | :--- |
+| Since | [`v0.2.0`](https://github.com/kdhira/ignite/releases/tag/v0.2.0) |
+| Dependents | _none_ |
+| Dependencies | _none_ |
+| Doc Version | [`1.0.0-alpha`](https://github.com/kdhira/ignite/releases/tag/v1.0.0-alpha) |
+
+## Variables
+| Variable | Default Value | Description
+| ---: | :---: | :--- |
+| `arguments_config` | `()` | List of the defined arguments. An argument can be registered by appending the a string in the format `"<switch> <output_var> <consume_count>"` where <ul><li>`<switch>` is the name of the argument to register, eg `outputdir` will do processing on `--outputdir`</li><li>`<output_var>` is the variable to save to</li><li>`<consume_count>` is the number of future arguments to consume, and save to `<output_var>`: <ul><li>`0` for boolean arguments</li><li>`1` for single value arguments</li><li> > `1` for mult-variable argument (saved as a list)</li><li>`-1` to consume the rest of the arguments.</li></ul></li></ul> |
+| `_arguments_allow_switchless` | `false` | Enable to save all non-matching arguments to `_arguments_switchless`. If left off, any argument not defined in `arguments_config` will cause an error |
+
 <a name="colors"></a>
 # colors
 
 | Property | Value |
 | ---: | :--- |
-| Since | `v0.2.0` |
+| Since | [`v0.2.0`](https://github.com/kdhira/ignite/releases/tag/v0.2.0) |
 | Dependents | [`print`](#print) |
 | Dependencies | _none_ |
-| Doc Version | `1.0.0-alpha`
+| Doc Version | [`1.0.0-alpha`](https://github.com/kdhira/ignite/releases/tag/v1.0.0-alpha) |
 
 `colors` simply defines some variables that expresses the different terminal colours.
 
@@ -55,10 +68,10 @@ Use these as standard bash variables in `echo` calls, or use the [`print`](#prin
 
 | Property | Value |
 | ---: | :--- |
-| Since | `v0.2.0` |
+| Since | [`v0.2.0`](https://github.com/kdhira/ignite/releases/tag/v0.2.0) |
 | Dependents | _none_ |
 | Dependencies | _none_ |
-| Doc Version | `1.0.0-alpha`
+| Doc Version | [`1.0.0-alpha`](https://github.com/kdhira/ignite/releases/tag/v1.0.0-alpha) |
 
 `commands` provides the utility to lookup the what is executable from a Ignite script (ie the implemented commands).
 
@@ -73,15 +86,36 @@ _Note: This module is imported by default._
 <a name="deployable"></a>
 # deployable
 
+| Property | Value |
+| ---: | :--- |
+| Since | [`v0.2.0`](https://github.com/kdhira/ignite/releases/tag/v0.2.0) |
+| Dependents | _none_ |
+| Dependencies | [`reactor`](#reactor) |
+| Doc Version | [`1.0.0-alpha`](https://github.com/kdhira/ignite/releases/tag/v1.0.0-alpha) |
+
+`deployable` extends off the [`reactor`](#reactor) module, providing a simple `build->push->deploy` pipeline.
+
+## Variables
+| Variable | Value | Description
+| ---: | :--- | :--- |
+| `_reactor_tasks` | `("clean" "resources" "build" "install" "push" "deploy")` | Tasks defined in this reactor pipeline |
+| `_reactor_chain` | `("build resources" "install build" "push install" "deploy push")` | The relationships between tasks, where `"task1 task2"` means `task1` depends on `task2` |
+
+## Functions
+| Function | Description |
+| ---: | :--- |
+| `initialize_deployable` | Initializes the reactor. See `reactor -> initialize_reactor` |
+
+
 <a name="import"></a>
 # import
 
 | Property | Value |
 | ---: | :--- |
-| Since | `v0.2.0` |
+| Since | [`v0.2.0`](https://github.com/kdhira/ignite/releases/tag/v0.2.0) |
 | Dependents | _none_ |
 | Dependencies | _none_ |
-| Doc Version | `1.0.0-alpha`
+| Doc Version | [`1.0.0-alpha`](https://github.com/kdhira/ignite/releases/tag/v1.0.0-alpha) |
 
 `import` is an internally used module that handles module resolution and importing, as well as script resolution.
 
@@ -97,10 +131,10 @@ _Note: This module is imported by default._
 
 | Property | Value |
 | ---: | :--- |
-| Since | `v0.2.0` |
+| Since | [`v0.2.0`](https://github.com/kdhira/ignite/releases/tag/v0.2.0) |
 | Dependents | [`puppet_module`](#puppet_module), [`ssh`](#ssh) |
 | Dependencies | [`color`](#color) |
-| Doc Version | `1.0.0-alpha`
+| Doc Version | [`1.0.0-alpha`](https://github.com/kdhira/ignite/releases/tag/v1.0.0-alpha) |
 
 `print` is essentially a wrapper around `echo` which colorizing terminal output.
 
@@ -122,7 +156,7 @@ _Note: This module is imported by default._
 | Since | _?_ |
 | Dependents | _none_ |
 | Dependencies | _none_ |
-| Doc Version | `1.0.0-alpha`
+| Doc Version | [`1.0.0-alpha`](https://github.com/kdhira/ignite/releases/tag/v1.0.0-alpha) |
 
 Subject to deletion or refactoring...
 
@@ -131,10 +165,10 @@ Subject to deletion or refactoring...
 
 | Property | Value |
 | ---: | :--- |
-| Since | `v0.2.0` |
+| Since | [`v0.2.0`](https://github.com/kdhira/ignite/releases/tag/v0.2.0) |
 | Dependents | _none_ |
 | Dependencies | [`print`](#print) |
-| Doc Version | `1.0.0-alpha`
+| Doc Version | [`1.0.0-alpha`](https://github.com/kdhira/ignite/releases/tag/v1.0.0-alpha) |
 
 ## Variables
 | Variable | Default Value | Description
@@ -152,15 +186,27 @@ Subject to deletion or refactoring...
 <a name="reactor"></a>
 # reactor
 
+| Property | Value |
+| ---: | :--- |
+| Since | [`v0.2.0`](https://github.com/kdhira/ignite/releases/tag/v0.2.0) |
+| Dependents | _none_ |
+| Dependencies | [`deployable`](#deployable) |
+| Doc Version | [`1.0.0-alpha`](https://github.com/kdhira/ignite/releases/tag/v1.0.0-alpha) |
+
+`reactor` provides a pipeline interface to Ignite, similar to how the Maven goals and reactor works.
+
+## Functions
+
+
 <a name="ssh"></a>
 # ssh
 
 | Property | Value |
 | ---: | :--- |
-| Since | `v0.2.0` |
+| Since | [`v0.2.0`](https://github.com/kdhira/ignite/releases/tag/v0.2.0) |
 | Dependents | _none_ |
 | Dependencies | [`print`](#print) |
-| Doc Version | `1.0.0-alpha`
+| Doc Version | [`1.0.0-alpha`](https://github.com/kdhira/ignite/releases/tag/v1.0.0-alpha) |
 
 ## Variables
 | Variable | Default Value | Description
@@ -182,10 +228,10 @@ Subject to deletion or refactoring...
 
 | Property | Value |
 | ---: | :--- |
-| Since | `v0.2.0` |
+| Since | [`v0.2.0`](https://github.com/kdhira/ignite/releases/tag/v0.2.0) |
 | Dependents | _none_ |
 | Dependencies | _none_ |
-| Doc Version | `1.0.0-alpha`
+| Doc Version | [`1.0.0-alpha`](https://github.com/kdhira/ignite/releases/tag/v1.0.0-alpha) |
 
 `sudo` provides some useful utilities for `sudo` related operations
 
